@@ -1,0 +1,6 @@
+pages\BasePage.class
+pages\RegistrationPage.class
+pages\ConstructorPage.class
+pages\LoginPage.class
+pages\ProfilePage.class
+pages\MainPage.class
