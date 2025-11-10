@@ -1,30 +1,30 @@
 package tests;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.After;
+import org.junit.Before;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-
+import pages.DriverHelper;
 import java.time.Duration;
+import java.util.concurrent.TimeUnit;
 
 public class BaseTest {
+
     protected WebDriver driver;
 
-    @BeforeEach
+    // Указываем браузер, который хотим использовать
+    private final String browser = "YANDEX"; // или "CHROME"
+
+    @Before
     public void setUp() {
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
+        driver = DriverHelper.getDriver(browser); // <- вот так вызываем
+
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-        driver.get("https://stellarburgers.education-services.ru/"); // URL приложения
+        driver.get("https://stellarburgers.education-services.ru/");
     }
 
-    @AfterEach
+    @After
     public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
+        DriverHelper.quitDriver(); // закрываем драйвер через DriverHelper
     }
 }
-

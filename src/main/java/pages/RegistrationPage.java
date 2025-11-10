@@ -1,30 +1,19 @@
 package pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 
 public class RegistrationPage extends BasePage {
 
-    @FindBy(name = "name")
-    private WebElement nameInput;
-
-    @FindBy(name = "email")
-    private WebElement emailInput;
-
-    @FindBy(name = "password")
-    private WebElement passwordInput;
-
-    @FindBy(xpath = "//button[text()='Зарегистрироваться']")
-    private WebElement registerButton;
-
-    @FindBy(xpath = "//p[contains(text(),'Некорректный пароль')]")
-    private WebElement passwordError;
+    private final By nameInput = By.xpath("//fieldset[.//label[text()='Имя']]//input");
+    private final By emailInput = By.xpath("//fieldset[.//label[text()='Email']]//input");
+    private final By passwordInput = By.xpath("//fieldset[.//label[text()='Пароль']]//input");
+    private final By registerButton = By.xpath("//button[text()='Зарегистрироваться']");
+    private final By loginLink = By.xpath("//p[contains(text(),'Уже зарегистрированы?')]//a[text()='Войти']");
+    private final By passwordError = By.xpath("//p[contains(text(),'Некорректный пароль')]");
 
     public RegistrationPage(WebDriver driver) {
         super(driver);
-        PageFactory.initElements(driver, this);
     }
 
     public void register(String name, String email, String password) {
@@ -36,5 +25,9 @@ public class RegistrationPage extends BasePage {
 
     public boolean isPasswordErrorDisplayed() {
         return isDisplayed(passwordError);
+    }
+
+    public void goToLogin() {
+        click(loginLink);
     }
 }
