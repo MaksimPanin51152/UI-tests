@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -12,8 +13,8 @@ public class BasePage {
     protected WebDriver driver;
     protected WebDriverWait wait;
 
-    // Таймаут по умолчанию 15 секунд, можно увеличить при необходимости
-    private static final int DEFAULT_TIMEOUT = 15;
+    // Увеличенный таймаут по умолчанию до 20 секунд
+    private static final int DEFAULT_TIMEOUT = 20;
 
     public BasePage(WebDriver driver) {
         this.driver = driver;
@@ -21,16 +22,19 @@ public class BasePage {
     }
 
     /** Кликаем по элементу после ожидания, что он кликабельный */
+    @Step("Кликаем по элементу WebElement")
     protected void click(WebElement element) {
         wait.until(ExpectedConditions.elementToBeClickable(element)).click();
     }
 
     /** Кликаем по элементу, найденному через By */
+    @Step("Кликаем по элементу по локатору: {0}")
     protected void click(By locator) {
         wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
 
     /** Ввод текста в элемент после ожидания видимости */
+    @Step("Вводим текст в WebElement")
     protected void type(WebElement element, String text) {
         WebElement el = wait.until(ExpectedConditions.visibilityOf(element));
         el.clear();
@@ -38,6 +42,7 @@ public class BasePage {
     }
 
     /** Ввод текста через локатор By */
+    @Step("Вводим текст в элемент по локатору: {0}")
     protected void type(By locator, String text) {
         WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
         el.clear();
@@ -45,11 +50,13 @@ public class BasePage {
     }
 
     /** Получаем текст элемента после ожидания видимости */
+    @Step("Получаем текст из WebElement")
     protected String getText(WebElement element) {
         return wait.until(ExpectedConditions.visibilityOf(element)).getText();
     }
 
     /** Проверяем, что элемент отображается на странице */
+    @Step("Проверяем отображение WebElement")
     protected boolean isDisplayed(WebElement element) {
         try {
             return wait.until(ExpectedConditions.visibilityOf(element)).isDisplayed();
@@ -59,6 +66,7 @@ public class BasePage {
     }
 
     /** Проверяем, что элемент по локатору отображается */
+    @Step("Проверяем отображение элемента по локатору: {0}")
     protected boolean isDisplayed(By locator) {
         try {
             return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).isDisplayed();
@@ -67,11 +75,11 @@ public class BasePage {
         }
     }
 
-    /** Универсальный метод выбора элемента из списка через текст (по примеру твоего другого проекта) */
+    /** Универсальный метод выбора элемента из списка через текст */
+    @Step("Выбираем опцию '{1}' в выпадающем списке по локатору: {0}")
     protected void selectOption(By dropdownLocator, String optionText, String optionPattern) {
         click(dropdownLocator);
         By option = By.xpath(String.format(optionPattern, optionText));
         click(option);
     }
 }
-

@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -13,14 +14,17 @@ public class MainPage extends BasePage {
         super(driver);
     }
 
+    @Step("Нажимаем кнопку 'Войти в аккаунт'")
     public void clickLogin() {
         click(loginButton);
     }
 
+    @Step("Переходим в личный кабинет")
     public void goToProfile() {
         click(profileButton);
     }
 
+    @Step("Переходим во вкладку 'Конструктор'")
     public void goToConstructor() {
         click(constructorTab);
     }

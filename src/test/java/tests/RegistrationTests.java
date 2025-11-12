@@ -1,6 +1,7 @@
 package tests;
 
 import io.qameta.allure.Description;
+import io.qameta.allure.junit4.DisplayName;
 import org.junit.Assert;
 import org.junit.Test;
 import pages.LoginPage;
@@ -9,37 +10,52 @@ import pages.RegistrationPage;
 
 import java.util.UUID;
 
+@DisplayName("Тесты регистрации пользователя")
 public class RegistrationTests extends BaseTest {
 
     @Test
-    @Description("Проверяем регистрацию нового пользователя и ошибки при коротком пароле")
-    public void testRegistration() {
+    @DisplayName("Успешная регистрация нового пользователя")
+    @Description("Проверяем успешную регистрацию уникального пользователя и предзаполнение полей логина")
+    public void testSuccessfulRegistration() {
         MainPage mainPage = new MainPage(driver);
         mainPage.clickLogin();
 
         RegistrationPage regPage = new RegistrationPage(driver);
 
-        // Генерируем случайные данные
+        // Генерируем уникальные данные
         String randomEmail = "user" + UUID.randomUUID() + "@mail.com";
         String password = "password123";
         String name = "Test User";
 
-        // Успешная регистрация
+        // Регистрация
         regPage.register(name, randomEmail, password);
 
-        // После регистрации открывается страница логина
+        // Переходим на страницу логина (после успешной регистрации)
         LoginPage loginPage = new LoginPage(driver);
 
-        // Проверяем, что поля email и пароль предзаполнены
+        // Проверяем предзаполнение
         Assert.assertEquals("Email не совпадает!", randomEmail, loginPage.getEmail());
         Assert.assertEquals("Пароль не совпадает!", password, loginPage.getPassword());
+    }
 
-        // Проверка регистрации с коротким паролем
+    @Test
+    @DisplayName("Регистрация с коротким паролем")
+    @Description("Проверяем, что при попытке регистрации с паролем < 6 символов отображается ошибка")
+    public void testRegistrationWithShortPassword() {
+        MainPage mainPage = new MainPage(driver);
         mainPage.clickLogin();
-        RegistrationPage regPage2 = new RegistrationPage(driver);
-        String randomEmailShort = "user" + UUID.randomUUID() + "@mail.com";
-        regPage2.register(name, randomEmailShort, "123");
 
-        Assert.assertTrue("Ошибка пароля не отображается!", regPage2.isPasswordErrorDisplayed());
+        RegistrationPage regPage = new RegistrationPage(driver);
+
+        // Уникальные данные
+        String randomEmail = "user" + UUID.randomUUID() + "@mail.com";
+        String password = "123"; // короткий пароль
+        String name = "Test User";
+
+        // Попытка регистрации
+        regPage.register(name, randomEmail, password);
+
+        // Проверяем отображение ошибки
+        Assert.assertTrue("Ошибка пароля не отображается!", regPage.isPasswordErrorDisplayed());
     }
 }
