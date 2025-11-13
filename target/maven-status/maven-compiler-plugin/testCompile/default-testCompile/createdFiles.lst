@@ -1,0 +1,4 @@
+tests\ConstructorTests.class
+tests\BaseTest.class
+tests\RegistrationTests.class
+tests\LoginTests.class

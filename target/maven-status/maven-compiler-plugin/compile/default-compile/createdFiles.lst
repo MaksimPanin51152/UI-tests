@@ -1,0 +1,10 @@
+pages\BasePage.class
+pages\ApiHelper.class
+pages\LoginPage.class
+pages\RegistrationPage.class
+pages\ConstructorPage.class
+pages\BrowserType.class
+pages\DriverHelper.class
+pages\ForgotPasswordPage.class
+pages\ProfilePage.class
+pages\MainPage.class
