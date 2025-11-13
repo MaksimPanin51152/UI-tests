@@ -2,6 +2,7 @@ package pages;
 
 import io.qameta.allure.Step;
 import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 
 import java.util.HashMap;
@@ -23,7 +24,8 @@ public class ApiHelper {
         body.put("name", name);
 
         Response response = given()
-                .header("Content-type", "application/json")
+                .contentType(ContentType.JSON)       // ✅ корректная сериализация тела в JSON
+                .accept(ContentType.JSON)
                 .body(body)
                 .when()
                 .post("/auth/register")
@@ -37,7 +39,7 @@ public class ApiHelper {
             throw new RuntimeException("Ошибка создания пользователя: " + response.asString());
         }
 
-        // Возвращаем accessToken для использования в запросах к auth/user
+        // Возвращаем accessToken для последующих запросов
         return response.jsonPath().getString("accessToken");
     }
 
@@ -48,7 +50,7 @@ public class ApiHelper {
         RestAssured.baseURI = BASE_URL;
 
         Response response = given()
-                .header("Content-type", "application/json")
+                .contentType(ContentType.JSON)
                 .header("Authorization", accessToken)
                 .when()
                 .delete("/auth/user")
@@ -56,11 +58,9 @@ public class ApiHelper {
                 .extract()
                 .response();
 
-        // Разрешаем оба успешных статуса: 200 и 202
         int status = response.statusCode();
         if (status != 200 && status != 202) {
             throw new RuntimeException("Не удалось удалить пользователя: " + response.asString());
         }
     }
 }
-
